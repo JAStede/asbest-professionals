@@ -1,4 +1,28 @@
-document.querySelector('.menu-toggle')?.addEventListener('click',function(){const nav=document.querySelector('#mainnav');const open=nav.classList.toggle('open');this.setAttribute('aria-expanded',String(open));});document.querySelector('#year')?.replaceChildren(document.createTextNode(new Date().getFullYear()));document.querySelector('#request-form')?.addEventListener('submit',function(e){e.preventDefault();if(!this.reportValidity())return;const f=new FormData(this);const body=[...f.entries()].map(([k,v])=>k+': '+v).join('\n');const url='mailto:info@asbest-professionals.nl?subject='+encodeURIComponent('Aanvraag asbest: '+f.get('onderwerp'))+'&body='+encodeURIComponent(body);document.querySelector('#form-status').textContent='Uw e-mailprogramma wordt geopend. Controleer de aanvraag en verzend de e-mail zelf.';window.location.href=url;});
+document.querySelector('.menu-toggle')?.addEventListener('click',function(){const nav=document.querySelector('#mainnav');const open=nav.classList.toggle('open');this.setAttribute('aria-expanded',String(open));});document.querySelector('#year')?.replaceChildren(document.createTextNode(new Date().getFullYear()));document.querySelector('#request-form')?.addEventListener('submit', async function (event) {
+  event.preventDefault();
+  const status = document.querySelector('#form-status');
+  const button = this.querySelector('button[type="submit"]');
+  button.disabled = true;
+  status.textContent = 'Uw aanvraag wordt verzonden…';
+  try {
+    const response = await fetch(this.action, {
+      method: 'POST',
+      body: new FormData(this),
+      headers: { Accept: 'application/json' }
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) {
+      status.textContent = result.message || 'Verzenden is niet gelukt. Probeer het opnieuw of neem telefonisch contact op.';
+      return;
+    }
+    this.reset();
+    status.textContent = result.message;
+  } catch {
+    status.textContent = 'Verzenden is niet gelukt. Probeer het opnieuw of neem telefonisch contact op.';
+  } finally {
+    button.disabled = false;
+  }
+});
 // Geanimeerde cijfers, alleen zichtbaar en met respect voor reduced motion.
 (()=>{const items=[...document.querySelectorAll('[data-count]')];if(!items.length)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const animate=(el)=>{if(el.dataset.done)return;el.dataset.done='1';const target=Number(el.dataset.count),suffix=el.dataset.suffix||'';if(reduced){el.textContent=target+suffix;return;}const start=performance.now(),duration=1300;const frame=(now)=>{const t=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-t,3);el.textContent=Math.max(1,Math.round(target*ease))+suffix;if(t<1)requestAnimationFrame(frame);};el.textContent='1'+suffix;requestAnimationFrame(frame);};if(!('IntersectionObserver'in window)){items.forEach(animate);return;}const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){animate(e.target);observer.unobserve(e.target);}})},{threshold:.25});items.forEach(e=>observer.observe(e));})();
 
