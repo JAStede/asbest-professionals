@@ -19,7 +19,7 @@ document.querySelector('.menu-toggle')?.addEventListener('click',function(){cons
 (()=>{
   // Eén vaste contactbalk op mobiel; geen duplicatie op desktop.
   const bar=document.createElement('div');bar.className='mobile-contact-bar';bar.setAttribute('aria-label','Snel contact');
-  bar.innerHTML='<a href="tel:+31612051430">Bel direct</a><a href="./contact.html">Offerte aanvragen</a>';
+  bar.innerHTML='<a href="tel:+31612051430">Bel direct</a><a href="./contact">Offerte aanvragen</a>';
   document.body.append(bar);document.body.classList.add('has-mobile-contact');
   // Scroll-entree alleen op geschikte apparaten, met veilige fallback.
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -128,7 +128,7 @@ document.querySelector('.menu-toggle')?.addEventListener('click',function(){cons
   function read(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');return x&&typeof x.analytics==='boolean'?x:null;}catch(e){return null;}}
   const panel=document.createElement('section');
   panel.className='ap-cookie-panel';panel.setAttribute('aria-label','Cookievoorkeuren');
-  panel.innerHTML='<div class="ap-cookie-inner"><div class="ap-cookie-copy"><strong>Uw privacy is belangrijk</strong><p>We gebruiken noodzakelijke opslag om uw keuze te onthouden. Analytische cookies zijn optioneel en staan standaard uit. Deze website gebruikt momenteel geen statistiekentool. <a href="./privacyverklaring.html">Lees de privacyverklaring</a>.</p><div class="ap-cookie-preferences" hidden><label><input type="checkbox" checked disabled> Noodzakelijk (altijd actief)</label><label><input type="checkbox" class="ap-cookie-analytics"> Analytische cookies (optioneel)</label></div></div><div class="ap-cookie-actions"><button type="button" class="ap-cookie-btn ap-cookie-accept">Alles accepteren</button><button type="button" class="ap-cookie-btn ap-cookie-reject">Weigeren</button><button type="button" class="ap-cookie-btn ap-cookie-settings">Voorkeuren aanpassen</button><button type="button" class="ap-cookie-btn ap-cookie-save" hidden>Keuze opslaan</button></div></div>';
+  panel.innerHTML='<div class="ap-cookie-inner"><div class="ap-cookie-copy"><strong>Uw privacy is belangrijk</strong><p>We gebruiken noodzakelijke opslag om uw keuze te onthouden. Analytische cookies zijn optioneel en staan standaard uit. Deze website gebruikt momenteel geen statistiekentool. <a href="./privacyverklaring">Lees de privacyverklaring</a>.</p><div class="ap-cookie-preferences" hidden><label><input type="checkbox" checked disabled> Noodzakelijk (altijd actief)</label><label><input type="checkbox" class="ap-cookie-analytics"> Analytische cookies (optioneel)</label></div></div><div class="ap-cookie-actions"><button type="button" class="ap-cookie-btn ap-cookie-accept">Alles accepteren</button><button type="button" class="ap-cookie-btn ap-cookie-reject">Weigeren</button><button type="button" class="ap-cookie-btn ap-cookie-settings">Voorkeuren aanpassen</button><button type="button" class="ap-cookie-btn ap-cookie-save" hidden>Keuze opslaan</button></div></div>';
   document.body.appendChild(panel);
   const pref=panel.querySelector('.ap-cookie-preferences'),analytics=panel.querySelector('.ap-cookie-analytics'),saveBtn=panel.querySelector('.ap-cookie-save'),settings=panel.querySelector('.ap-cookie-settings');
   function save(value){try{localStorage.setItem(KEY,JSON.stringify({necessary:true,analytics:value,updated:new Date().toISOString()}));}catch(e){}window.dispatchEvent(new CustomEvent('cookie-consent-changed',{detail:{analytics:value}}));panel.hidden=true;}
@@ -138,6 +138,6 @@ document.querySelector('.menu-toggle')?.addEventListener('click',function(){cons
   settings.addEventListener('click',()=>{pref.hidden=false;saveBtn.hidden=false;settings.hidden=true;});
   saveBtn.addEventListener('click',()=>save(analytics.checked));
   const footer=document.querySelector('.footer-bottom');
-  if(footer){const links=document.createElement('span');links.className='ap-cookie-footer-links';const privacy=document.createElement('a');privacy.href='./privacyverklaring.html';privacy.textContent='Privacyverklaring';const button=document.createElement('button');button.type='button';button.textContent='Cookievoorkeuren';button.className='ap-cookie-footer-button';button.addEventListener('click',show);links.append(privacy,button);footer.appendChild(links);}
+  if(footer){const links=document.createElement('span');links.className='ap-cookie-footer-links';const privacy=document.createElement('a');privacy.href='./privacyverklaring';privacy.textContent='Privacyverklaring';const button=document.createElement('button');button.type='button';button.textContent='Cookievoorkeuren';button.className='ap-cookie-footer-button';button.addEventListener('click',show);links.append(privacy,button);footer.appendChild(links);}
   panel.hidden=!!read();
 })();
