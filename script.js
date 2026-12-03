@@ -3,6 +3,7 @@ document.querySelector('.menu-toggle')?.addEventListener('click',function(){cons
   const status = document.querySelector('#form-status');
   const button = this.querySelector('button[type="submit"]');
   button.disabled = true;
+  status.classList.remove('form-status-success');
   status.textContent = 'Uw aanvraag wordt verzonden…';
   try {
     const response = await fetch(this.action, {
@@ -16,7 +17,8 @@ document.querySelector('.menu-toggle')?.addEventListener('click',function(){cons
       return;
     }
     this.reset();
-    status.textContent = result.message;
+    status.classList.add('form-status-success');
+    status.textContent = 'Uw aanvraag is verzonden. We nemen zo spoedig mogelijk contact met u op.';
   } catch {
     status.textContent = 'Verzenden is niet gelukt. Probeer het opnieuw of neem telefonisch contact op.';
   } finally {
