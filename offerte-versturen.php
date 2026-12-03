@@ -94,12 +94,14 @@ $template = <<<'HTML'
 <table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;font-size:14px;line-height:1.45">{{ROWS}}</table>
 <h2 style="margin:22px 0 10px;font-size:18px">Omschrijving van de aanvraag</h2>
 <p style="margin:0;padding:16px;background:#f0f5ef;border-left:4px solid #527d58;color:#172e24;font-size:14px;line-height:1.6;overflow-wrap:anywhere">{{MESSAGE}}</p>
-<p style="margin:22px 0 0;color:#43594d;font-size:13px;line-height:1.55">Klik in je mailprogramma op <strong>Beantwoorden</strong> om rechtstreeks op de aanvraag te reageren.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:22px"><tr><td bgcolor="#123e30" style="background:#123e30;border-radius:8px"><a href="{{REPLY_URL}}" style="display:inline-block;padding:13px 17px;border-radius:8px;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none">Reageer op aanvraag</a></td></tr></table>
 </td></tr></table>
 </td></tr></table></body></html>
 HTML;
 $html = strtr($template, [
     '{{ROWS}}' => $rows,
+    '{{REPLY_URL}}' => htmlspecialchars('mailto:' . str_replace('%40', '@', rawurlencode($email))
+        . '?subject=' . rawurlencode('Re: Uw offerteaanvraag bij Asbest Professionals'), ENT_QUOTES, 'UTF-8'),
     '{{MESSAGE}}' => nl2br(htmlspecialchars($fields['bericht'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')),
 ]);
 $boundary = 'offerte_' . bin2hex(random_bytes(16));
