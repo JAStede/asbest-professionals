@@ -138,3 +138,15 @@
 .ap-cookie-footer-links a,.ap-cookie-footer-button{color:inherit;text-decoration:underline;font:inherit;font-size:inherit}
 .ap-cookie-footer-button{background:transparent;border:0;cursor:pointer;padding:0}
 @media(max-width:760px){.ap-cookie-inner{display:block;padding:16px 18px}.ap-cookie-actions{min-width:0;justify-content:stretch;margin-top:14px}.ap-cookie-btn{flex:1 1 135px}.ap-cookie-copy strong{font-size:17px}.ap-cookie-copy p{font-size:13px}.ap-cookie-footer-links{margin-left:0;margin-top:8px}}
+
+/* Houd copyright en privacy op mobiel op dezelfde regel. */
+@media (max-width: 760px) {
+  .footer-bottom {
+    display: block;
+  }
+
+  .footer-bottom .ap-cookie-footer-links {
+    display: inline-block;
+    margin: 0 0 0 8px;
+  }
+}
