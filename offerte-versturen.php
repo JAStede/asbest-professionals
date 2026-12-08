@@ -37,6 +37,7 @@ $labels = [
     'onderwerp' => ['Type aanvraag', 100],
     'locatie' => ['Locatie / postcode', 200],
     'termijn' => ['Gewenste termijn', 100],
+    'inventarisatierapport' => ['Asbestinventarisatierapport aanwezig', 30],
     'bericht' => ['Omschrijving', 8000],
 ];
 $fields = [];
